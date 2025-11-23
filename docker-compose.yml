@@ -1,0 +1,22 @@
+version: '3.9'
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: snake_user
+      POSTGRES_PASSWORD: snake_pass
+      POSTGRES_DB: snake_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  bot:
+    build: .
+    depends_on:
+      - db
+    volumes:
+      - ./submissions:/app/submissions
+      # - ./bots:/app/bots
+      - ./problem.pdf:/app/problem.pdf:ro
+
+volumes:
+  postgres_data:

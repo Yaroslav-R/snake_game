@@ -1,0 +1,5 @@
+aiogram==3.13.1
+SQLAlchemy[asyncio]==2.0.35
+asyncpg==0.29.0
+docker==7.1.0
+psycopg2-binary==2.9.9
